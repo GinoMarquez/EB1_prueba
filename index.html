@@ -1,0 +1,444 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Conecta Empleo — Plataforma UX/UI de Desarrollo Profesional</title>
+  <link rel="stylesheet" href="styles.css" />
+</head>
+<body>
+  <a href="#main-content" class="skip-link">Saltar al contenido principal</a>
+
+  <!-- CABECERA INSTITUCIONAL (30% Azul Marino) -->
+  <header class="site-header" role="banner">
+    <div class="container header-inner">
+      <div class="brand">
+        <span class="brand-badge" aria-hidden="true">CE</span>
+        <div>
+          <h1 class="brand-title">Conecta Empleo</h1>
+          <p class="brand-sub">Desarrollo profesional accesible y transparente</p>
+        </div>
+      </div>
+
+      <!-- Navegación entre las 3 interfaces -->
+      <nav class="segment-nav" aria-label="Selector de segmento de usuario">
+        <button class="nav-tab active" data-target="seg1" aria-pressed="true">
+          1. Estudiantes y Egresados
+        </button>
+        <button class="nav-tab" data-target="seg2" aria-pressed="false">
+          2. Profesionales
+        </button>
+        <button class="nav-tab" data-target="seg3" aria-pressed="false">
+          3. Reconversión y Accesibilidad
+        </button>
+      </nav>
+    </div>
+
+    <!-- Barra inclusiva persistente (WCAG / Diseño Inclusivo) -->
+    <div class="a11y-bar" role="region" aria-label="Herramientas de accesibilidad">
+      <div class="container a11y-inner">
+        <span class="a11y-label">Accesibilidad rápida:</span>
+        <div class="a11y-controls">
+          <button id="btn-font-dec" class="btn-chip" aria-label="Reducir tamaño de texto">A-</button>
+          <button id="btn-font-inc" class="btn-chip" aria-label="Aumentar tamaño de texto">A+</button>
+          <button id="btn-contrast" class="btn-chip" aria-pressed="false">Alto Contraste</button>
+          <button id="btn-read-page" class="btn-chip" aria-pressed="false">🔊 Leer vista actual</button>
+        </div>
+      </div>
+    </div>
+  </header>
+
+  <!-- Toast de retroalimentación inmediata (Visibilidad del estado / Feedback) -->
+  <div id="toast" class="toast" role="status" aria-live="polite" hidden></div>
+
+  <main id="main-content" class="container main-content">
+
+    <!-- ========================================================= -->
+    <!-- PANTALLA 1: ESTUDIANTES UNIVERSITARIOS Y RECIÉN EGRESADOS -->
+    <!-- ========================================================= -->
+    <section id="seg1" class="segment-view active" aria-labelledby="seg1-title">
+      <div class="view-header">
+        <div>
+          <span class="pill-tag">Segmento 1 · Primer empleo y formación</span>
+          <h2 id="seg1-title">Tu impulso hacia la primera oportunidad</h2>
+          <p class="muted">
+            Verifica requisitos antes de postular, entiende términos técnicos con un clic y controla tus alertas de cierre.
+          </p>
+        </div>
+        <div class="quick-stats">
+          <div class="stat-box">
+            <strong id="s1-saved-count">1</strong>
+            <span>Guardadas</span>
+          </div>
+          <div class="stat-box">
+            <strong id="s1-applied-count">1</strong>
+            <span>Postulaciones</span>
+          </div>
+        </div>
+      </div>
+
+      <div class="grid-two-asymmetric">
+        <!-- Columna principal: Oportunidades + Pre-verificador + Seguimiento -->
+        <div class="stack">
+          <!-- Tarjeta de oportunidad con pre-verificador y glosario -->
+          <article class="card">
+            <div class="card-top">
+              <div>
+                <span class="badge-urgent">⏰ Cierra en 2 días</span>
+                <h3>Practicante de Diseño UX/UI</h3>
+                <p class="meta">
+                  NovaDigital · Modalidad
+                  <button class="glossary-term" data-term="Híbrido" data-def="Combinas días de trabajo desde casa y días presenciales en oficina (ej. 2 días en oficina, 3 en casa).">
+                    Híbrido ⓘ
+                  </button>
+                  · Metodología
+                  <button class="glossary-term" data-term="Scrum" data-def="Forma de trabajar en equipo organizando tareas en ciclos cortos de 1 a 2 semanas con entregas rápidas.">
+                    Scrum ⓘ
+                  </button>
+                </p>
+              </div>
+              <span id="s1-match-badge" class="match-pill">78% compatible</span>
+            </div>
+
+            <!-- Glosario contextual desplegable -->
+            <div id="glossary-box" class="glossary-box" hidden>
+              <strong id="glossary-title"></strong>
+              <p id="glossary-desc"></p>
+              <button id="glossary-close" class="btn-link">Cerrar definición</button>
+            </div>
+
+            <!-- Pre-verificador de requisitos (Prevención de errores) -->
+            <div class="req-panel">
+              <h4>Pre-verificador de requisitos indispensables (antes de postular)</h4>
+              <ul class="req-list">
+                <li class="req-ok">✔ Estudiante de últimos ciclos o recién egresado (Cumples)</li>
+                <li class="req-ok">✔ Portafolio académico en enlace (Cumples · Precargado)</li>
+                <li id="req-figma" class="req-warn">
+                  ⚠ Requisito deseable: <strong>Figma Intermedio</strong> —
+                  <button id="btn-take-course" class="btn-link">
+                    Tomar microcurso gratis (6h) y sumar +18% match
+                  </button>
+                </li>
+              </ul>
+            </div>
+
+            <div class="card-actions">
+              <button id="btn-s1-apply" class="btn-accent">
+                Postular en 1 clic (usando perfil guardado)
+              </button>
+              <button id="btn-s1-save" class="btn-outline" aria-pressed="false">
+                ★ Guardar con alerta de cierre
+              </button>
+            </div>
+          </article>
+
+          <!-- Bandeja de guardados con fechas límite -->
+          <article class="card">
+            <h3>Bandeja de guardados y fechas límite</h3>
+            <p class="muted small">Centraliza ofertas y eventos sin depender de capturas de pantalla.</p>
+            <ul id="s1-saved-list" class="simple-list">
+              <li>
+                <div>
+                  <strong>Taller de Entrevistas Técnicas + Mentoría</strong>
+                  <span class="small muted">Organiza: Red Mentoría Perú</span>
+                </div>
+                <span class="badge-urgent">Vence mañana 18:00</span>
+              </li>
+            </ul>
+          </article>
+
+          <!-- Seguimiento en vivo (Visibilidad del estado del sistema) -->
+          <article class="card">
+            <h3>Seguimiento en vivo de tus postulaciones</h3>
+            <div id="s1-tracker-list" class="stack-sm">
+              <div class="tracker-item">
+                <div class="tracker-head">
+                  <strong>Practicante QA · TechPerú</strong>
+                  <span class="small muted">Actualizado hoy 10:15</span>
+                </div>
+                <ol class="stepper" aria-label="Estado de postulación Practicante QA">
+                  <li class="done">Enviado</li>
+                  <li class="done">En revisión</li>
+                  <li class="current">Entrevista</li>
+                  <li>Resultado</li>
+                </ol>
+              </div>
+            </div>
+          </article>
+        </div>
+
+        <!-- Columna lateral: Funcionalidad de IA Explicable con control del usuario -->
+        <aside class="card ai-card" aria-labelledby="ai1-title">
+          <div class="ai-header">
+            <span class="ai-badge">IA EXPLICABLE · SIMULACIÓN</span>
+            <h3 id="ai1-title">Asistente de Ruta y Brechas</h3>
+          </div>
+          <p class="small">
+            Esta recomendación se calcula usando los criterios que tú elijas. Modifícalos en cualquier momento para mantener el control:
+          </p>
+
+          <fieldset class="ai-controls">
+            <legend>Tus criterios activos de recomendación</legend>
+            <label class="check-row">
+              <input type="checkbox" class="s1-criteria" value="practicas" checked />
+              Solo prácticas / primer empleo (sin 3+ años)
+            </label>
+            <label class="check-row">
+              <input type="checkbox" class="s1-criteria" value="hibrido" checked />
+              Priorizar modalidad híbrida o remota
+            </label>
+            <label class="check-row">
+              <input type="checkbox" class="s1-criteria" value="mentoria" checked />
+              Incluir cursos gratuitos para cerrar brechas
+            </label>
+          </fieldset>
+
+          <div class="ai-explain-box" id="s1-ai-explanation">
+            <strong>¿Por qué te recomendamos esto?</strong>
+            <p class="small">
+              Coincide con tus 3 criterios activos. Tu perfil cumple 2 de 3 requisitos y cerrar <em>Figma Intermedio</em> elevará tu afinidad a 96%.
+            </p>
+          </div>
+
+          <button id="btn-s1-dismiss-ai" class="btn-outline full-width">
+            No corresponde a mi interés (reajustar)
+          </button>
+        </aside>
+      </div>
+    </section>
+
+    <!-- ========================================================= -->
+    <!-- PANTALLA 2: PROFESIONALES CON EXPERIENCIA                 -->
+    <!-- ========================================================= -->
+    <section id="seg2" class="segment-view" aria-labelledby="seg2-title" hidden>
+      <div class="view-header">
+        <div>
+          <span class="pill-tag">Segmento 2 · Crecimiento y decisión estratégica</span>
+          <h2 id="seg2-title">Filtra con precisión, compara ofertas y controla tu privacidad</h2>
+          <p class="muted">
+            Oculta vacantes fuera de tu expectativa salarial, evalúa condiciones lado a lado y decide quién ve tus documentos.
+          </p>
+        </div>
+      </div>
+
+      <!-- Barra de filtros estrictos -->
+      <div class="card filter-bar" role="search" aria-label="Filtros estrictos de empleo">
+        <div class="filter-group">
+          <label for="f-salary">Salario mínimo (S/)</label>
+          <select id="f-salary">
+            <option value="0">Cualquier salario</option>
+            <option value="5000" selected>Desde S/ 5,000</option>
+            <option value="6500">Desde S/ 6,500</option>
+            <option value="7500">Desde S/ 7,500</option>
+          </select>
+        </div>
+        <div class="filter-group">
+          <label for="f-modality">Modalidad</label>
+          <select id="f-modality">
+            <option value="all">Todas</option>
+            <option value="Remoto">Remoto</option>
+            <option value="Híbrido">Híbrido</option>
+            <option value="Presencial">Presencial</option>
+          </select>
+        </div>
+        <div class="filter-group">
+          <label for="f-exp">Experiencia</label>
+          <select id="f-exp">
+            <option value="all">Todas</option>
+            <option value="3+">3+ años</option>
+            <option value="5+">5+ años</option>
+          </select>
+        </div>
+        <button id="btn-reset-filters" class="btn-outline">Limpiar filtros</button>
+      </div>
+
+      <div class="grid-two">
+        <!-- Columna izquierda: Ofertas filtradas + Centro de Privacidad Granular -->
+        <div class="stack">
+          <div class="section-subhead">
+            <h3>Oportunidades compatibles (<span id="s2-count">3</span>)</h3>
+            <span class="small muted">Marca hasta 3 para comparar</span>
+          </div>
+
+          <div id="s2-jobs-list" class="stack-sm"></div>
+
+          <!-- Centro de privacidad granular -->
+          <article class="card privacy-card">
+            <h3>🔒 Centro de Privacidad Granular</h3>
+            <p class="small muted">
+              Controla exactamente quién puede acceder a tu información y documentos académicos.
+            </p>
+            <div class="toggle-list">
+              <label class="toggle-row">
+                <span>
+                  <strong>Ocultar perfil a mi empleador actual</strong>
+                  <small>Bloquea búsqueda por dominio de empresa</small>
+                </span>
+                <input type="checkbox" class="privacy-toggle" data-label="Ocultar a empleador actual" checked />
+              </label>
+              <label class="toggle-row">
+                <span>
+                  <strong>Mostrar CV solo al postular expresamente</strong>
+                  <small>Ningún reclutador descarga sin tu permiso</small>
+                </span>
+                <input type="checkbox" class="privacy-toggle" data-label="CV solo al postular" checked />
+              </label>
+              <label class="toggle-row">
+                <span>
+                  <strong>Documentos académicos y certificados visibles</strong>
+                  <small>Actualmente protegidos bajo solicitud</small>
+                </span>
+                <input type="checkbox" class="privacy-toggle" data-label="Documentos académicos visibles" />
+              </label>
+            </div>
+            <p id="privacy-status" class="privacy-status">
+              Estado: Protección alta · Solo empresas a las que postules pueden ver tu CV.
+            </p>
+          </article>
+        </div>
+
+        <!-- Columna derecha: Comparador multiparamétrico + Copiloto IA -->
+        <div class="stack">
+          <article class="card">
+            <h3>Comparador multiparamétrico lado a lado</h3>
+            <div class="table-wrap">
+              <table class="compare-table" aria-label="Comparación de oportunidades laborales">
+                <thead>
+                  <tr id="compare-head">
+                    <th>Criterio</th>
+                  </tr>
+                </thead>
+                <tbody id="compare-body"></tbody>
+              </table>
+            </div>
+          </article>
+
+          <!-- Copiloto IA con control de ponderación y consentimiento -->
+          <article class="card ai-card" aria-labelledby="ai2-title">
+            <div class="ai-header">
+              <span class="ai-badge">IA COPILOTO · CONTROLABLE</span>
+              <h3 id="ai2-title">Análisis Comparativo Personalizado</h3>
+            </div>
+
+            <label class="check-row consent-box">
+              <input type="checkbox" id="ai2-consent" checked />
+              <span><strong>Permitir que la IA compare usando mis prioridades</strong> (puedes desactivarlo)</span>
+            </label>
+
+            <div class="slider-group">
+              <label for="ai2-weight-salary">
+                Peso en Salario: <strong id="lbl-w-sal">50%</strong>
+              </label>
+              <input type="range" id="ai2-weight-salary" min="10" max="80" value="50" />
+
+              <label for="ai2-weight-remote">
+                Peso en Modalidad Remota: <strong id="lbl-w-rem">30%</strong>
+              </label>
+              <input type="range" id="ai2-weight-remote" min="10" max="80" value="30" />
+            </div>
+
+            <div id="ai2-output" class="ai-explain-box"></div>
+          </article>
+        </div>
+      </div>
+    </section>
+
+    <!-- ========================================================= -->
+    <!-- PANTALLA 3: RECONVERSIÓN LABORAL Y ACCESIBILIDAD          -->
+    <!-- ========================================================= -->
+    <section id="seg3" class="segment-view" aria-labelledby="seg3-title" hidden>
+      <div class="view-header">
+        <div>
+          <span class="pill-tag">Segmento 3 · Cambio de sector e inclusión digital</span>
+          <h2 id="seg3-title">Descubre nuevos sectores a partir de lo que ya sabes hacer</h2>
+          <p class="muted">
+            Proceso guiado en 3 pasos simples, sin palabras técnicas y con apoyo de voz. Tu avance se guarda automáticamente.
+          </p>
+        </div>
+        <span id="s3-autosave" class="autosave-pill">✔ Borrador guardado</span>
+      </div>
+
+      <!-- Indicador paso a paso -->
+      <ol class="wizard-bar" aria-label="Pasos del asistente de reconversión">
+        <li class="wiz-step active" data-step="1">1. Cuenta tu experiencia</li>
+        <li class="wiz-step" data-step="2">2. Confirma tus habilidades</li>
+        <li class="wiz-step" data-step="3">3. Explora nuevos sectores</li>
+      </ol>
+
+      <!-- PASO 1: Interfaz emergente multimodal (Voz + Texto simple) -->
+      <article id="s3-step-1" class="card step-card">
+        <div class="ai-header">
+          <span class="ai-badge">INTERFAZ EMERGENTE · VOZ + TEXTO GUIADO</span>
+          <h3>Paso 1: Cuéntanos con tus propias palabras en qué trabajaste</h3>
+        </div>
+        <p class="small">
+          Puedes presionar el botón de micrófono para hablar o escribir de forma natural. No necesitas usar términos técnicos.
+        </p>
+
+        <div class="voice-controls">
+          <button id="btn-voice-input" class="btn-accent btn-large">
+            🎤 Hablar mi experiencia (Voz)
+          </button>
+          <button id="btn-voice-help" class="btn-outline btn-large">
+            🔊 Escuchar instrucciones
+          </button>
+        </div>
+
+        <label for="s3-exp-text" class="field-label">Tu descripción (se guarda sola):</label>
+        <textarea id="s3-exp-text" rows="4" class="large-input"
+          placeholder="Ejemplo: Trabajé 6 años en una tienda atendiendo clientes, manejando caja y ordenando el inventario en Excel.">Trabajé 6 años atendiendo clientes en tienda, resolviendo reclamos y llevando control de inventario en Excel.</textarea>
+
+        <div class="step-footer">
+          <button id="btn-s3-analyze" class="btn-accent btn-large">
+            Identificar mis habilidades y pasar al Paso 2 →
+          </button>
+        </div>
+      </article>
+
+      <!-- PASO 2: Control total del usuario sobre habilidades detectadas -->
+      <article id="s3-step-2" class="card step-card" hidden>
+        <h3>Paso 2: Revisa y edita las habilidades que detectamos</h3>
+        <p class="small">
+          <strong>Tú mantienes el control:</strong> elimina cualquier etiqueta que no corresponda o agrega una nueva antes de buscar sectores.
+        </p>
+
+        <div id="s3-skills-chips" class="chips-wrap" role="list" aria-label="Habilidades detectadas"></div>
+
+        <div class="add-skill-row">
+          <label for="s3-new-skill" class="sr-only">Agregar habilidad manualmente</label>
+          <input type="text" id="s3-new-skill" class="large-input" placeholder="Ej. Manejo de entregas, liderazgo de equipo..." />
+          <button id="btn-add-skill" class="btn-outline btn-large">+ Agregar</button>
+        </div>
+
+        <div class="step-footer between">
+          <button id="btn-back-1" class="btn-outline btn-large">← Volver al Paso 1</button>
+          <button id="btn-to-step-3" class="btn-accent btn-large">Ver sectores compatibles →</button>
+        </div>
+      </article>
+
+      <!-- PASO 3: Nuevos sectores compatibles -->
+      <article id="s3-step-3" class="card step-card" hidden>
+        <h3>Paso 3: Nuevos sectores compatibles con tus habilidades</h3>
+        <p class="small">
+          Estas opciones aprovechan tu experiencia actual para ingresar a industrias con alta demanda.
+        </p>
+
+        <div id="s3-sectors-grid" class="grid-two"></div>
+
+        <div class="step-footer between">
+          <button id="btn-back-2" class="btn-outline btn-large">← Editar mis habilidades</button>
+          <button id="btn-s3-speak-results" class="btn-outline btn-large">🔊 Escuchar resultados</button>
+        </div>
+      </article>
+    </section>
+  </main>
+
+  <footer class="site-footer">
+    <div class="container">
+      <p><strong>Conecta Empleo</strong> · Prototipo UX/UI — HCI for UX Design (1ASI0784) · Regla 60-30-10 aplicada.</p>
+    </div>
+  </footer>
+
+  <script src="app.js"></script>
+</body>
+</html>
